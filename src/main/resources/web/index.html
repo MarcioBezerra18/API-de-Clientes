@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>API Clientes</title>
+	<link rel="icon" href="data:,">
+	<link rel="stylesheet" href="/menu.css">
+	<script src="/menu.js" defer></script>
+</head>
+<body>
+	<aside class="barra">
+		<div class="marca">API Clientes</div>
+		<nav aria-label="Menu principal">
+			<button type="button" data-tela="clientes" aria-current="page">Clientes</button>
+			<button type="button" data-tela="consulta">Consultar CEP</button>
+			<a href="/clientes" target="_blank">Ver JSON da API</a>
+		</nav>
+	</aside>
+
+	<main>
+		<section id="clientes" aria-labelledby="titulo-clientes">
+			<header class="cabecalho">
+				<h1 id="titulo-clientes" tabindex="-1">Clientes</h1>
+				<button type="button" class="primario" id="adicionar">Adicionar cliente</button>
+			</header>
+			<form id="busca" class="busca">
+				<div class="campo">
+					<label for="busca-id">Buscar por ID</label>
+					<input id="busca-id" type="text" inputmode="numeric" pattern="[0-9]+" placeholder="Ex. 1" required>
+				</div>
+				<button type="submit" class="secundario">Buscar</button>
+				<button type="button" class="simples" id="limpar-busca" hidden>Ver todos</button>
+			</form>
+			<p id="mensagem-clientes" class="mensagem" role="status" aria-live="polite"></p>
+			<div class="painel">
+				<p id="estado-lista" class="estado-lista" hidden>Nenhum cliente cadastrado.</p>
+				<div id="quadro" class="quadro" role="region" aria-label="Lista de clientes" tabindex="0" hidden>
+					<table>
+						<thead>
+							<tr>
+								<th scope="col">Cliente</th>
+								<th scope="col">Endereço</th>
+								<th scope="col">Região e códigos</th>
+								<th scope="col">Ações</th>
+							</tr>
+						</thead>
+						<tbody id="lista"></tbody>
+					</table>
+				</div>
+			</div>
+		</section>
+
+		<section id="consulta" aria-labelledby="titulo-consulta" hidden>
+			<header class="cabecalho">
+				<h1 id="titulo-consulta" tabindex="-1">Consultar CEP</h1>
+			</header>
+			<form id="consulta-cep" class="busca">
+				<div class="campo">
+					<label for="cep-consulta">CEP</label>
+					<input id="cep-consulta" inputmode="numeric" placeholder="Ex. 01001-000" required>
+				</div>
+				<button type="submit" class="primario">Consultar</button>
+			</form>
+			<p id="mensagem-cep" class="mensagem" role="status" aria-live="polite"></p>
+			<dl id="endereco-consultado" class="painel endereco" hidden></dl>
+		</section>
+	</main>
+
+	<template id="linha-cliente">
+		<tr>
+			<td><strong data-nome></strong><span class="linha" data-cpf></span><span class="linha" data-id></span></td>
+			<td><strong data-logradouro></strong><span class="linha" data-local></span><span class="linha" data-cep></span></td>
+			<td><span class="linha" data-regiao></span><span class="linha" data-codigos></span></td>
+			<td>
+				<div class="acoes">
+					<button type="button" class="simples" data-detalhes>Detalhes</button>
+					<button type="button" class="simples" data-editar>Editar</button>
+					<button type="button" class="simples excluir" data-excluir>Excluir</button>
+				</div>
+			</td>
+		</tr>
+	</template>
+
+	<dialog id="editor" aria-labelledby="titulo-editor">
+		<form id="formulario-cliente">
+			<h2 id="titulo-editor">Adicionar cliente</h2>
+			<div class="campo">
+				<label for="nome-cliente">Nome</label>
+				<input id="nome-cliente" autocomplete="off" required autofocus>
+			</div>
+			<div class="campo">
+				<label for="cpf-cliente">CPF</label>
+				<input id="cpf-cliente" inputmode="numeric" placeholder="Ex. 529.982.247-25" required>
+			</div>
+			<div class="campo">
+				<label for="cep-cliente">CEP</label>
+				<input id="cep-cliente" inputmode="numeric" placeholder="Ex. 01001-000" required>
+			</div>
+			<p id="mensagem-editor" class="mensagem" role="alert"></p>
+			<div class="rodape-dialogo">
+				<button type="button" class="secundario" id="cancelar-editor">Cancelar</button>
+				<button type="submit" class="primario" id="salvar">Salvar cliente</button>
+			</div>
+		</form>
+	</dialog>
+
+	<dialog id="detalhes" aria-labelledby="titulo-detalhes">
+		<h2 id="titulo-detalhes" tabindex="-1">Dados do cliente</h2>
+		<p class="codigo" id="id-detalhes"></p>
+		<dl id="endereco-cliente" class="endereco"></dl>
+		<form method="dialog" class="rodape-dialogo">
+			<button class="secundario">Fechar</button>
+		</form>
+	</dialog>
+</body>
+</html>

@@ -1,0 +1,9 @@
+target/
+.github/modernize/.runtime/
+
+# Arquivos temporarios do sistema operacional e IDEs
+.DS_Store
+Thumbs.db
+*.iml
+.idea/
+.vscode/
