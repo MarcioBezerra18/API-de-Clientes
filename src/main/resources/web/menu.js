@@ -29,6 +29,14 @@ const cancelar = document.querySelector("#cancelar-editor");
 const mensagemEditor = document.querySelector("#mensagem-editor");
 const detalhes = document.querySelector("#detalhes");
 
+function mascararCpf(valor) {
+	const numeros = (valor || "").replace(/\D/g, "").slice(0, 11);
+	if (numeros.length <= 3) return numeros;
+	if (numeros.length <= 6) return numeros.replace(/(\d{3})(\d+)/, "$1.$2");
+	if (numeros.length <= 9) return numeros.replace(/(\d{3})(\d{3})(\d+)/, "$1.$2.$3");
+	return numeros.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
+}
+
 // Um ID nulo indica cadastro novo. Um ID preenchido indica edição de um cliente existente.
 let idEmEdicao = null;
 // Guarda o controlador da busca mais recente para cancelar uma consulta anterior.
@@ -84,7 +92,7 @@ function montarLinha(cliente) {
 	const linha = modeloLinha.content.firstElementChild.cloneNode(true);
 	const endereco = cliente.endereco;
 	linha.querySelector("[data-nome]").textContent = cliente.nome;
-	linha.querySelector("[data-cpf]").textContent = "CPF " + cliente.cpf;
+	linha.querySelector("[data-cpf]").textContent = "CPF " + mascararCpf(cliente.cpf);
 	linha.querySelector("[data-id]").textContent = "ID " + cliente.id;
 	linha.querySelector("[data-logradouro]").textContent = campo(endereco.logradouro);
 	linha.querySelector("[data-local]").textContent = [endereco.bairro, endereco.localidade + "/" + endereco.uf]
@@ -131,7 +139,7 @@ function abrirEditor(cliente) {
 	idEmEdicao = cliente?.id ?? null;
 	document.querySelector("#titulo-editor").textContent = cliente ? "Editar cliente" : "Adicionar cliente";
 	campoNome.value = cliente?.nome ?? "";
-	campoCpf.value = cliente?.cpf ?? "";
+	campoCpf.value = mascararCpf(cliente?.cpf);
 	campoCep.value = cliente?.endereco.cep ?? "";
 	mensagem(mensagemEditor);
 	editor.showModal();
@@ -142,10 +150,15 @@ function abrirDetalhes(cliente) {
 	const titulo = document.querySelector("#titulo-detalhes");
 	titulo.textContent = cliente.nome;
 	document.querySelector("#id-detalhes").textContent = "ID " + cliente.id;
+	document.querySelector("#cpf-detalhes").textContent = "CPF " + mascararCpf(cliente.cpf);
 	exibirEndereco(document.querySelector("#endereco-cliente"), cliente.endereco);
 	detalhes.showModal();
 	titulo.focus();
 }
+
+campoCpf.addEventListener("input", () => {
+	campoCpf.value = mascararCpf(campoCpf.value);
+});
 
 // Após confirmar o DELETE, busca novamente a lista para refletir a exclusão.
 async function excluirCliente(cliente, botao) {
